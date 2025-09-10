@@ -1,0 +1,32 @@
+mutation CreateAptitudeQuizResult($data: AptitudeQuizResult_Data!) @auth(level: USER) {
+  aptitudeQuizResult_insert(data: $data)
+}
+
+query GetCareerPath($id: UUID!) @auth(level: PUBLIC) {
+  careerPath(id: $id) {
+    id
+    name
+    description
+    higherEducationOptions
+    relatedJobs
+    relevantExams
+  }
+}
+
+mutation UpdateTimelineEntry($id: UUID!, $data: TimelineEntry_Data!) @auth(level: USER) {
+  timelineEntry_update(id: $id, data: $data)
+}
+
+query ListUsers @auth(level: USER_EMAIL_VERIFIED) {
+  users {
+    id
+    displayName
+    email
+    photoUrl
+    age
+    gender
+    location
+    academicInterests
+    class
+  }
+}

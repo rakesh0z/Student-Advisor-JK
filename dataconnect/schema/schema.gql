@@ -1,0 +1,71 @@
+type User @table {
+  email: String!
+  displayName: String!
+  createdAt: Timestamp!
+  class: String!
+  gender: String!
+  location: String!
+  age: Int
+  photoUrl: String
+  academicInterests: [String]
+}
+
+type AptitudeQuizResult @table {
+  user: User!
+  quizDate: Date!
+  score: Int!
+  recommendedStream: String!
+  createdAt: Timestamp!
+  answers: String
+  detailedAnalysis: String
+}
+
+type CourseProgram @table {
+  name: String!
+  type: String!
+  level: String!
+  createdAt: Timestamp!
+  description: String
+  duration: String
+  eligibilityCriteria: String
+  subjectsCovered: [String]
+}
+
+type CareerPath @table {
+  name: String!
+  createdAt: Timestamp!
+  description: String
+  relatedJobs: [String]
+  relevantExams: [String]
+  higherEducationOptions: [String]
+}
+
+type CareerPathCourseProgram @table(key: ["careerPath", "courseProgram"]) {
+  careerPath: CareerPath!
+  courseProgram: CourseProgram!
+}
+
+type GovernmentCollege @table {
+  name: String!
+  location: String!
+  createdAt: Timestamp!
+  facilities: [String]
+  cutOffMarks: String
+  websiteURL: String
+}
+
+type GovernmentCollegeCourseProgram @table(key: ["governmentCollege", "courseProgram"]) {
+  governmentCollege: GovernmentCollege!
+  courseProgram: CourseProgram!
+}
+
+type TimelineEntry @table {
+  user: User!
+  title: String!
+  deadlineDate: Date!
+  type: String!
+  createdAt: Timestamp!
+  description: String
+  reminderSet: Boolean
+  reminderTime: Timestamp
+}
